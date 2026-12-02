@@ -1,0 +1,5 @@
+[project]
+name = "notesapi"
+version = "0.9.0"
+description = "Small FastAPI notes service with SQLite storage"
+dependencies = ["fastapi>=0.111", "uvicorn>=0.30", "pydantic>=2.7", "aiosqlite>=0.20"]

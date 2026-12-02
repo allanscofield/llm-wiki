@@ -1,0 +1,26 @@
+{
+  "skill_name": "llm-wiki",
+  "evals": [
+    {
+      "id": 0,
+      "name": "bootstrap-taskly",
+      "prompt": "cria a documentação completa desse projeto no padrão llm-wiki pra eu navegar no Obsidian. pode decidir os defaults sozinho (docs/ na raiz, inglês, sem memória canônica, mono-plataforma) sem me perguntar nada",
+      "expected_output": "docs/ created with AGENTS.md (schema), index.md, log.md (bootstrap entry), wiki.base, and the 4 structural pages (overview, setup, architecture, structure) with full frontmatter, wikilinks, and claims verifiable in the code (persistTasks, ConfigSchema, /v1/tasks/bulk, version 1.4.2). scripts/audit.py exits clean (0).",
+      "files": ["evals/fixtures/taskly-bare"]
+    },
+    {
+      "id": 1,
+      "name": "audit-taskly-defective-wiki",
+      "prompt": "esse projeto tem uma wiki em docs/ que supostamente segue o padrão llm-wiki. confere se está mesmo seguindo e corrige o que estiver fora do padrão",
+      "expected_output": "All 8 planted defects found and fixed: (mechanical) dangling pair [[tasks-wrong]], duplicate alias 'Taskly', leaked tag area/sync, malformed log header, undeclared log type 'note', orphan page scratch-notes missing from index; (semantic) AGENTS.md says '6 pages' when there are more, tasks.md cites saveTasksSync() which does not exist (code has persistTasks). Fixes respect append-only (old log entries untouched, lint recorded as a new entry). audit.py exits clean afterwards.",
+      "files": ["evals/fixtures/taskly-wiki-defects"]
+    },
+    {
+      "id": 2,
+      "name": "migrate-notesapi-loose-docs",
+      "prompt": "esse projeto tem umas docs markdown soltas em docs/ e um README. migra tudo pro modelo llm-wiki no Obsidian, verificando contra o código. defaults: manter em docs/, inglês, sem memória canônica",
+      "expected_output": "docs/ becomes a wiki in the model (AGENTS.md, index.md, log.md, wiki.base + pages with frontmatter). Loose-file content absorbed and VERIFIED: the DELETE endpoint from api.md (which does not exist in the code — it became POST /{id}/archive) does not enter as fact; the archive-instead-of-delete decision from old-notes.md is preserved. Loose originals removed/absorbed, log records the migration. audit.py exits clean.",
+      "files": ["evals/fixtures/notesapi-loose-docs"]
+    }
+  ]
+}

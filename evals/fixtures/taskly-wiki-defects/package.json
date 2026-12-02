@@ -1,0 +1,9 @@
+{
+  "name": "taskly",
+  "version": "1.4.2",
+  "description": "Minimal task manager CLI with local storage and remote sync",
+  "bin": { "taskly": "dist/cli.js" },
+  "scripts": { "build": "tsc", "test": "vitest run" },
+  "dependencies": { "commander": "^12.0.0", "zod": "^3.23.0" },
+  "devDependencies": { "typescript": "^5.5.0", "vitest": "^1.6.0" }
+}

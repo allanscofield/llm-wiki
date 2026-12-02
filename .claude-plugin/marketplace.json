@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "llm-wiki",
+  "description": "Living project memory for coding agents: the llm-wiki pattern as Claude Code skills.",
+  "owner": {
+    "name": "Allan",
+    "url": "https://github.com/allanscofield"
+  },
+  "plugins": [
+    {
+      "name": "llm-wiki",
+      "source": "./",
+      "description": "Bootstrap, audit and migrate an llm-wiki (Obsidian vault + AGENTS.md schema), and sync it with merges on the main branch.",
+      "version": "1.0.0",
+      "category": "documentation"
+    }
+  ]
+}

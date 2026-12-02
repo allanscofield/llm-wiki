@@ -1,0 +1,53 @@
+filters:
+  and:
+    - file.ext == "md"
+formulas:
+  age_days: if(verified, (today() - date(verified)).days, "")
+properties:
+  file.basename:
+    displayName: Page
+  type:
+    displayName: Type
+  area:
+    displayName: Area
+  verified:
+    displayName: Verified
+  pair:
+    displayName: Pair
+views:
+  - type: table
+    name: Catalog by area
+    groupBy:
+      property: area
+      direction: ASC
+    order:
+      - file.basename
+      - type
+      - verified
+  - type: table
+    name: Core/UI pairs
+    filters:
+      and:
+        - pair
+    order:
+      - file.basename
+      - type
+      - pair
+  - type: table
+    name: Staleness
+    order:
+      - file.basename
+      - area
+      - verified
+    sort:
+      - property: verified
+        direction: ASC
+  - type: table
+    name: In this domain
+    filters:
+      and:
+        - area == this.area
+        - file.basename != this.file.basename
+    order:
+      - file.basename
+      - type
