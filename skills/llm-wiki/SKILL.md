@@ -1,6 +1,21 @@
 ---
 name: llm-wiki
-description: Bootstrap, audit, and align a living documentation wiki in the llm-wiki pattern, viewed in Obsidian — AGENTS.md schema, index.md, append-only log.md, frontmatter contract, Bases (wiki.base), wikilinks, typed callouts, mermaid, and domain hubs. ALWAYS use this when the user wants to create/generate complete project documentation ("cria a wiki", "documenta esse projeto/repo", "docs no Obsidian", "knowledge base do código", "document this codebase"), check/audit/fix existing docs against the pattern ("audita a wiki", "lint da wiki", "confere se segue o llm-wiki", "is the wiki following the pattern?"), or migrate loose markdown into this model — even when they don't say "llm-wiki" explicitly. NOT for merge-driven content updates: "atualiza a wiki com a develop/main", "sync the wiki after the merge", or documenting what just landed on the main branch is the wiki-sync skill, not this one — this skill creates and structurally verifies the wiki; wiki-sync feeds it. Triggers: llm-wiki, wiki, vault, Obsidian, AGENTS.md, living documentation, canonical memory, project memory.
+description: >-
+  Bootstrap, audit, and align a living documentation wiki in the llm-wiki
+  pattern, viewed in Obsidian — AGENTS.md schema, index.md, append-only log.md,
+  frontmatter contract, Bases (wiki.base), wikilinks, typed callouts, mermaid,
+  and domain hubs. ALWAYS use this when the user wants to create/generate complete
+  project documentation ("cria a wiki", "documenta esse projeto/repo", "docs no
+  Obsidian", "knowledge base do código", "document this codebase"),
+  check/audit/fix existing docs against the pattern ("audita a wiki", "lint da
+  wiki", "confere se segue o llm-wiki", "is the wiki following the pattern?"),
+  or migrate loose markdown into this model — even when they don't say
+  "llm-wiki" explicitly. NOT for merge-driven content updates: "atualiza a wiki
+  com a develop/main", "sync the wiki after the merge", or documenting what just
+  landed on the main branch is the wiki-sync skill, not this one — this skill
+  creates and structurally verifies the wiki; wiki-sync feeds it. Triggers:
+  llm-wiki, wiki, vault, Obsidian, AGENTS.md, living documentation, canonical
+  memory, project memory.
 ---
 
 # llm-wiki — living documentation wiki in Obsidian
