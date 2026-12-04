@@ -1,6 +1,6 @@
 {
   "name": "llm-wiki",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Living documentation wiki for coding agents (llm-wiki pattern, viewed in Obsidian): bootstrap, audit and migrate the wiki, and keep it in sync with what lands on the main branch.",
   "author": {
     "name": "Allan",

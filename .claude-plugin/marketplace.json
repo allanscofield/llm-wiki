@@ -11,7 +11,7 @@
       "name": "llm-wiki",
       "source": "./",
       "description": "Bootstrap, audit and migrate an llm-wiki (Obsidian vault + AGENTS.md schema), and sync it with merges on the main branch.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "documentation"
     }
   ]

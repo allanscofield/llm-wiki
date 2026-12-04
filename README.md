@@ -1,79 +1,69 @@
 # llm-wiki
 
-Memória viva de projeto para agentes de código. Este plugin do Claude Code empacota o padrão **llm-wiki**: uma wiki em markdown, vista no Obsidian, que o próprio agente escreve, cruza e mantém atualizada junto com o código.
+Living project memory for coding agents. This Claude Code plugin packages the **llm-wiki** pattern: a markdown wiki, viewed in Obsidian, that the agent itself writes, cross-links, and keeps current alongside the code.
 
-> *English summary below.*
+## Install
 
-## Instalação
-
-No Claude Code:
+In Claude Code:
 
 ```
 /plugin marketplace add allanscofield/llm-wiki
 /plugin install llm-wiki@llm-wiki
 ```
 
-Ou pelo terminal:
+Or from the terminal:
 
 ```bash
 claude plugin marketplace add allanscofield/llm-wiki
 claude plugin install llm-wiki@llm-wiki
 ```
 
-Para atualizar depois: `/plugin marketplace update llm-wiki`.
+To update later: `/plugin marketplace update llm-wiki`.
 
-## O que vem no plugin
+## What's in the plugin
 
-| Skill | Quando usar | Exemplos de pedido |
+| Skill | When to use it | Example requests |
 |---|---|---|
-| `llm-wiki` | Criar a wiki do zero, migrar docs soltas para o padrão, ou auditar se uma wiki existente segue o padrão | "cria a wiki desse projeto", "documenta esse repo no Obsidian", "audita a wiki" |
-| `wiki-sync` | Depois de um merge da branch principal: revisar o diff, atualizar as páginas afetadas e reportar problemas com a origem (commit/PR) | "atualiza a wiki com a develop", "sync the wiki after the merge" |
+| `llm-wiki` | Create the wiki from scratch, migrate loose docs into the pattern, or audit whether an existing wiki follows it | "create the wiki for this project", "document this repo in Obsidian", "audit the wiki" |
+| `wiki-sync` | After a merge on the main branch: review the diff, update the affected pages, and report problems with their origin (commit/PR) | "sync the wiki after the merge", "update the wiki with develop" |
 
-`skills/llm-wiki/scripts/audit.py` faz a verificação mecânica da wiki (frontmatter, links, órfãs, pares, aliases, tags, formato do log). Só precisa de Python 3:
+Both skills also trigger on the same requests in Portuguese.
+
+`skills/llm-wiki/scripts/audit.py` runs the mechanical checks on a wiki (frontmatter, links, orphans, pairs, aliases, tags, log format). It only needs Python 3:
 
 ```bash
 python3 skills/llm-wiki/scripts/audit.py docs/
 ```
 
-## O padrão em 30 segundos
+## The pattern in 30 seconds
 
-- **Três camadas:** o código é a fonte da verdade; a wiki é o que o agente escreve; o `AGENTS.md` dentro da wiki é o schema que governa tudo.
-- **Três operações:** *ingest* (informação nova entra nas páginas), *query* (perguntas roteadas pelo frontmatter; boas respostas viram página) e *lint* (manutenção periódica).
-- **`index.md`** é o catálogo, **`log.md`** é o histórico append-only (`## [AAAA-MM-DD] tipo | título`).
-- **Contrato de frontmatter** em toda página (`type`, `area`, `verified`, `aliases`, `tags`...): o agente acha páginas com grep, sem banco vetorial.
-- **Obsidian** como leitor: wikilinks, Bases (`wiki.base`) com visões que nunca desatualizam, hubs por domínio.
-- **Portão de entrada** no `CLAUDE.md`/`AGENTS.md` da raiz: o agente lê as páginas da tarefa antes de editar código e abre a resposta com `Wiki: <páginas>`. Sem isso, a wiki tende a virar documentação que ninguém lê.
+- **Three layers:** the code is the source of truth; the wiki is what the agent writes; the `AGENTS.md` inside the wiki is the schema that governs it all.
+- **Three operations:** *ingest* (new information lands in the pages), *query* (questions routed through the frontmatter; good answers become pages), and *lint* (periodic upkeep).
+- **`index.md`** is the catalog; **`log.md`** is the append-only history (`## [YYYY-MM-DD] type | title`).
+- **A frontmatter contract** on every page (`type`, `area`, `verified`, `aliases`, `tags`...): the agent finds pages with grep, no vector database.
+- **Obsidian** as the reader: wikilinks, Bases (`wiki.base`) with views that never go stale, and one hub per domain.
+- **An entry gate** in the repo-root `CLAUDE.md` / `AGENTS.md`: the agent reads the pages the task needs before editing code. Without it, the wiki tends to become documentation nobody reads.
 
-## Como começar num projeto
+## Getting started in a project
 
-1. Instale o plugin.
-2. Na raiz do repositório, peça: *"cria a wiki desse projeto no padrão llm-wiki"*. A skill faz uma rodada única de perguntas (onde mora a wiki, idioma, se ela vira a memória canônica, plataformas) e cria o esqueleto e as quatro páginas estruturais.
-3. Abra a pasta da wiki como vault no Obsidian.
-4. Vá adicionando domínios um por vez (*"faz o survey do módulo de pagamentos"*). Nunca dezenas de páginas rasas de uma vez.
-5. Depois de cada merge na branch principal, rode o `wiki-sync`.
+1. Install the plugin.
+2. At the repository root, ask: *"create the wiki for this project using the llm-wiki pattern"*. The skill asks one round of questions (where the wiki lives, its language, whether it becomes the canonical memory, which platforms) and creates the skeleton plus the four structural pages.
+3. Open the wiki folder as a vault in Obsidian.
+4. Add domains one at a time (*"survey the payments module"*), never dozens of shallow pages at once.
+5. After each merge on the main branch, run `wiki-sync`.
+
+## See the agents use it
+
+**[Agents Monitor](https://github.com/allanscofield/agents-monitor)** is a companion plugin: a live panel next to the chat that shows the main session, its subagents, and the advisor, and lights up each wiki page as an agent reads or edits it. It is the quickest way to check that your agents really read the wiki before they write code.
 
 ## Evals
 
-`evals/` tem três projetos de exemplo (bootstrap, auditoria com defeitos plantados e migração de docs soltas) e os casos em `evals/llm-wiki.evals.json`. Antes de rodar, transforme cada fixture num repositório git (`git init && git add -A && git commit -m fixture`), porque a migração usa o histórico.
+`evals/` holds three sample projects (bootstrap, an audit with planted defects, and a migration of loose docs) and the cases in `evals/llm-wiki.evals.json`. Before running them, turn each fixture into a git repository (`git init && git add -A && git commit -m fixture`), because the migration case uses the history.
 
-## Origem
+## Origin
 
-O padrão parte da ideia de uma wiki mantida por LLM no lugar do RAG: o conhecimento é compilado uma vez e mantido atual, em vez de redescoberto a cada pergunta. Este modelo foi destilado de uma wiki em produção num app mobile grande, que passou de 80 páginas e 400 entradas de log em cinco meses, escrita por mais de 20 pessoas.
+The pattern starts from the idea of an LLM-maintained wiki in place of RAG: knowledge is compiled once and kept current, instead of being rediscovered on every question. This model was distilled from a production wiki for a large mobile app, which grew past 80 pages and 400 log entries in five months, written by more than 20 people.
 
----
+## License
 
-## English summary
-
-A Claude Code plugin with two skills for keeping a **living, agent-maintained wiki** next to your code, viewed in Obsidian:
-
-- **`llm-wiki`** bootstraps a wiki (schema `AGENTS.md`, `index.md`, append-only `log.md`, `wiki.base`, frontmatter contract, domain hubs), migrates loose markdown into it, and audits conformance (with `scripts/audit.py`).
-- **`wiki-sync`** merges the main branch, reviews the diff with parallel reviewers, ingests the changes into the wiki, and reports defects with commit/PR provenance.
-
-Install:
-
-```
-/plugin marketplace add allanscofield/llm-wiki
-/plugin install llm-wiki@llm-wiki
-```
-
-MIT licensed.
+[MIT](LICENSE)
