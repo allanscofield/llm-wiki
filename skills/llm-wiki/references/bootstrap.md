@@ -18,7 +18,7 @@ Do not ask what can be detected: stack, dependency manager, relevant configs —
 1. Create the directory and the four mother files from the templates: `AGENTS.md`, `index.md`, `log.md` (with the `bootstrap` entry), `wiki.base`.
 2. Add `.obsidian/` to the root `.gitignore`.
 3. Point the repo's existing documentation at the wiki (the README gains a link).
-4. **Install the entry gate** in the root agent file (`CLAUDE.md` and/or `AGENTS.md` at the repo root — create a lean one if none exists), using the *Entry gate* template in `references/templates.md`. A bare pointer ("docs live in `docs/`") is not enough: in practice agents treat a pointer as optional and start coding without opening a single page. The gate makes the wiki read a precondition for editing code and makes it observable — the agent's first substantive reply opens with a `Wiki: <page>, <page>` line (or `Wiki: none` plus the reason). Keep the task → pages table short and point it at pages that exist; extend it as domain surveys land (Phase 3).
+4. **Install the entry gate** in the root agent file (`CLAUDE.md` and/or `AGENTS.md` at the repo root — create a lean one if none exists), using the *Entry gate* template in `references/templates.md`. A bare pointer ("docs live in `docs/`") is not enough: in practice agents treat a pointer as optional and start coding without opening a single page. The gate makes the wiki read a precondition for editing code. Keep the task → pages table short and point it at pages that exist; extend it as domain surveys land (Phase 3).
 
 ## Phase 2 — structural pages (the first batch, same day)
 

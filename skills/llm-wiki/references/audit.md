@@ -16,7 +16,7 @@ Beyond the script, hand-check what is convention rather than structure:
 - Do hardcoded counts in the schema prose match reality? (A common real drift: a hardcoded pair count off by one — note an odd number is impossible for fully-reciprocal pairs.)
 - Log entries with pre-commit status ("not committed yet") that have since been committed? Fix with a **new entry** recording the SHAs — never by editing the old ones.
 - When did the last full lint run vs. how much the wiki has grown since?
-- Does the repo-root agent file (`CLAUDE.md`/`AGENTS.md`) carry the **entry gate** (mandatory wiki read + `Wiki:` acknowledgement line, see `references/templates.md` §6), and does its task → pages table name only pages that still exist? A wiki that agents are never made to read decays into write-only documentation.
+- Does the repo-root agent file (`CLAUDE.md`/`AGENTS.md`) carry the **entry gate** (mandatory wiki read before editing code, see `references/templates.md` §6), and does its task → pages table name only pages that still exist? A wiki that agents are never made to read decays into write-only documentation.
 
 ## Layer 2 — semantic (scales with wiki size)
 

@@ -332,7 +332,7 @@ Each claim greppable in the repo: file paths, method names, flag keys, dependenc
 
 ## 6. Entry gate for the root CLAUDE.md / AGENTS.md
 
-Goes in the repo-root agent file (not inside the wiki). It turns the wiki's **Query** operation into a precondition for writing code and makes compliance visible in every session. Adapt the file extensions in the gate and the task table to the project; keep the table to pages that exist.
+Goes in the repo-root agent file (not inside the wiki). It turns the wiki's **Query** operation into a precondition for writing code. Adapt the file extensions in the gate and the task table to the project; keep the table to pages that exist.
 
 ```markdown
 ## Before you write code — mandatory wiki read
@@ -345,9 +345,6 @@ Any request that creates or edits code follows this order. Step 1 is not optiona
 2. **Then** write code.
 
 **Gate:** do not create or edit a source file ({SOURCE_EXTENSIONS}) before step 1 is done for the task at hand.
-
-**Acknowledge:** your first substantive reply must open with the line `Wiki: <page>, <page>`
-naming every page you read. If you read none, write `Wiki: none` and state why — never omit the line.
 
 | Task | Read before coding |
 |---|---|
